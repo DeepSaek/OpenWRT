@@ -81,6 +81,7 @@ jobs:
         git checkout $LATEST_TAG
         rm -rf package/helloworld
         git clone --depth=1 https://github.com/fw876/helloworld.git package/helloworld
+        rm -f package/helloworld/tuic-client/patches/001-Fix-rust-stable-build.patch
         git -C package/helloworld rev-parse HEAD
         grep -E "PKG_SOURCE_VERSION|PKG_MIRROR_HASH" package/helloworld/shadowsocks-libev/Makefile
         git clone https://github.com/jerrykuku/luci-theme-argon.git package/luci-theme-argon
