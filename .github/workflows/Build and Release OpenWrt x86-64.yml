@@ -88,6 +88,9 @@ jobs:
         git clone https://github.com/openwrt/packages.git ../gogogo
         git clone https://github.com/Openwrt-Passwall/openwrt-passwall.git package/openwrt-passwall
         git clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages ../openwrt-passwall-packages
+        git clone --depth=1 --filter=blob:none --sparse https://github.com/coolsnowwolf/packages.git ../coolsnowwolf-packages
+        git -C ../coolsnowwolf-packages sparse-checkout set net/3proxy
+        cp -r ../coolsnowwolf-packages/net/3proxy package/3proxy
         sed -i 's/192.168.1.1/10.10.10.100/g' package/base-files/files/bin/config_generate
         sed -i 's/192.168./10.10./g' package/base-files/files/bin/config_generate
         HASH=$(openssl passwd -1 -salt DLXGbdIi ${{ github.repository_owner }})
