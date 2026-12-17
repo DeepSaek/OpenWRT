@@ -1,5 +1,11 @@
 name: Build and Release OpenWrt x86-64
 on: 
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/Build and Release OpenWrt x86-64.yml
+      - config/**
   workflow_dispatch:
   schedule:
     - cron: 0 20 * * *
@@ -59,7 +65,7 @@ jobs:
         echo "当前目录文件："&& ls -la
         
     - name: 迁出代码
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       
     - name: 查看工作目录
       run: |
@@ -178,6 +184,14 @@ jobs:
             # 在编译脚本中，失败时通常应该退出
             # exit 1 
         }
+
+    - name: 修正 GN 宿主编译配置
+      run: |
+        cd openwrt
+        GN_MAKEFILE=package/helloworld/gn/Makefile
+        # 向新版 GN 传入 OpenWrt 宿主编译环境，避免默认调用 CIPD。
+        sed -i 's|^[[:space:]]*$(PYTHON) $(HOST_BUILD_DIR)/build/gen\.py|\t$(HOST_CONFIGURE_VARS) $(PYTHON) $(HOST_BUILD_DIR)/build/gen.py|' "$GN_MAKEFILE"
+        grep -F '$(HOST_CONFIGURE_VARS) $(PYTHON) $(HOST_BUILD_DIR)/build/gen.py' "$GN_MAKEFILE"
 
     - name: 修正 luci-app-store Makefile 
       run: |
